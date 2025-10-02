@@ -121,7 +121,32 @@ export interface UserAuthOperations {
  */
 export interface Page {
   id: number;
-  alt: string;
+  blocks?:
+    | {
+        athletes?:
+          | {
+              discipline: string;
+              name: string;
+              participations?:
+                | {
+                    eventName: string;
+                    results?:
+                      | {
+                          result?: ('gold' | 'silver' | 'bronze') | null;
+                          id?: string | null;
+                        }[]
+                      | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'athletesBanner';
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -235,7 +260,35 @@ export interface PayloadMigration {
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
-  alt?: T;
+  blocks?:
+    | T
+    | {
+        athletesBanner?:
+          | T
+          | {
+              athletes?:
+                | T
+                | {
+                    discipline?: T;
+                    name?: T;
+                    participations?:
+                      | T
+                      | {
+                          eventName?: T;
+                          results?:
+                            | T
+                            | {
+                                result?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
 }
